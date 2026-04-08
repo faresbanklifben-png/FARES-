@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسطورة البوتات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+        :root {
+            --primary: #FFD700;
+            --secondary: #FF1744;
+            --bg: #030305;
+            --card: rgba(255, 255, 255, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(255, 23, 68, 0.15) 0%, transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(255, 215, 0, 0.1) 0%, transparent 35%);
+        }
+
+        /* ====== شاشة البداية ====== */
+        .loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeOut 0.8s ease 4.5s forwards;
+        }
+
+        .loader-img {
+            width: 260px;
+            height: 260px;
+            background: url('https://lh3.googleusercontent.com/d/1mkAwa3sSTHUgRpUiacAQJcm2MTwvgfmU') center/cover;
+            border-radius: 40px;
+            box-shadow: 0 0 60px rgba(255, 23, 68, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+            border: 2px solid var(--primary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.03); filter: brightness(1.2); }
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 40px;
+            overflow: hidden;
+        }
+
+        .loader-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            animation: fill 4s cubic-bezier(0.1, 0.5, 0.5, 1) forwards;
+        }
+
+        @keyframes fill { to { width: 100%; } }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+        /* ====== الهيدر ====== */
+        .navbar {
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-btn {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .admin-btn:hover { background: var(--secondary); border-color: var(--primary); }
+
+        /* ====== المحتوى ====== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            animation: slideUp 1s ease 4.8s both;
+        }
+
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .filter-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #aaa;
+            font-weight: 700;
+        }
+
+        .filter-btn.active {
+            background: #fff;
+            color: #000;
+        }
+
+        .main-grid {
+            max-width: 1300px;
+            margin: 0 auto 100px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            opacity: 0;
+            animation: fadeIn 1s ease 5s forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* ====== الكروت ====== */
+        .card {
+            background: var(--card);
+            border-radius: 28px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            background: rgba(255,255,255,0.07);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .bot-profile {
+            width: 110px;
+            height: 110px;
+            border-radius: 35%;
+            margin: 0 auto 20px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+            padding: 4px;
+            background: #000;
+        }
+
+        .card-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-user {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .action-btn {
+            display: block;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* ====== المودال ====== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-box {
+            background: #0a0a0c;
+            padding: 35px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: 1px solid #222;
+            background: #000;
+            color: white;
+            outline: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #444;
+            font-weight: 600;
+            border-top: 1px solid rgba(255,255,255,0.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader-wrapper">
+    <div class="loader-img"></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<nav class="navbar">
+    <div class="logo">O G 5 _ I</div>
+    <button class="admin-btn" onclick="openModal()">إضافة</button>
+</nav>
+
+<header class="hero">
+    <h1 style="font-size: clamp(30px, 8vw, 45px); font-weight: 900;">عالم البوتات الذكية</h1>
+    <div class="filter-group">
+        <button class="filter-btn active" onclick="filterData('all', this)">الكل</button>
+        <button class="filter-btn" onclick="filterData('bot', this)">بوتات</button>
+        <button class="filter-btn" onclick="filterData('channel', this)">قنوات</button>
+    </div>
+</header>
+
+<main class="main-grid" id="grid"></main>
+
+<div id="modal" class="modal">
+    <div class="modal-box">
+        <h3 style="margin-bottom: 20px;">إضافة عنصر جديد</h3>
+        <input type="text" id="name" placeholder="الاسم">
+        <input type="text" id="user" placeholder="المعرف (بدون @)">
+        <select id="type">
+            <option value="bot">بوت 🤖</option>
+            <option value="channel">قناة 📢</option>
+        </select>
+        <textarea id="desc" placeholder="وصف بسيط"></textarea>
+        <button class="action-btn" style="width: 100%; border: none; margin-top: 15px; cursor: pointer;" onclick="addItem()">نشر الآن</button>
+        <button onclick="closeModal()" style="width: 100%; background: none; border: none; color: #444; margin-top: 15px; cursor: pointer;">إغلاق</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>بواسطة @far_es_ban</p>
+</footer>
+
+<script>
+    let items = [
+        { name: 'بوت تمويل المليار', user: 'Ehidjeh_bot', type: 'bot', desc: 'تمويل قنوات ومجموعات.' },
+        { name: 'تعليم بايثون', user: 'Ueihdhdi_bot', type: 'bot', desc: 'تعلم البرمجة باحترافية.' },
+        { name: 'قناة OG5 الرسمية', user: 'og5_ico', type: 'channel', desc: 'أخبار وتحديثات حصرية.' },
+        { name: 'صانع البوتات', user: 'Iwuggeu_bot', type: 'bot', desc: 'اصنع بوتك الخاص مجاناً.' },
+        { name: 'سكربتات بايثون', user: 'Kdksvjs_bot', type: 'bot', desc: 'أدوات برمجية قوية.' },
+        { name: 'مسابقات أسطورية', user: 'jsjjsosjsh', type: 'channel', desc: 'تحديات وجوائز يومية.' },
+        { name: 'بوت الحماية', user: 'HshhsHejbot', type: 'bot', desc: 'تأمين المجموعات بالكامل.' }
+    ];
+
+    function getImg(u) { return `https://t.me/i/userpic/320/${u}.jpg`; }
+
+    function render(f = 'all') {
+        const g = document.getElementById('grid');
+        g.innerHTML = '';
+        items.filter(i => f === 'all' || i.type === f).forEach(i => {
+            g.innerHTML += `
+                <div class="card">
+                    <img src="${getImg(i.user)}" class="bot-profile" onerror="this.src='https://via.placeholder.com/150/111/gold?text=TG'">
+                    <div class="card-name">${i.name}</div>
+                    <span class="card-user">@${i.user}</span>
+                    <p class="card-desc">${i.desc}</p>
+                    <a href="https://t.me/${i.user}" target="_blank" class="action-btn">دخول</a>
+                </div>
+            `;
+        });
+    }
+
+    function filterData(t, b) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        b.classList.add('active');
+        render(t);
+    }
+
+    function openModal() { document.getElementById('modal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+    function addItem() {
+        const n = document.getElementById('name').value;
+        const u = document.getElementById('user').value.replace('@', '');
+        const t = document.getElementById('type').value;
+        const d = document.getElementById('desc').value;
+
+        if (n && u) {
+            items.unshift({ name: n, user: u, type: t, desc: d });
+            render();
+            closeModal();
+        }
+    }
+
+    window.onload = () => setTimeout(render, 4500);
+</script>
+
+</body>
+</html>
